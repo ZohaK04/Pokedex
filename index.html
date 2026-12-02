@@ -4,11 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex</title>
+
+    <!-- Pixel font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <h1>Pokedex</h1>
+
+    <!-- The red handheld device -->
+    <main class="device">
+
+        <!-- Top strip: the big blue "camera" light and three small lights -->
+        <header class="device-top">
+            <div class="big-light"></div>
+            <div class="small-light red"></div>
+            <div class="small-light yellow"></div>
+            <div class="small-light green"></div>
+            <h1><span class="pokeball"></span>Pokédex</h1>
+        </header>
+
+        <div class="device-body">
+
+            <!-- LEFT HALF: the screen showing the selected Pokémon -->
+            <section class="screen-frame">
+                <div id="details" class="screen">
+                    <p class="hint">Loading Pokémon...</p>
+                </div>
+
+                <!-- Tab buttons (Info / Stats / Moves) -->
+                <nav class="tabs">
+                    <button class="tab active" data-tab="info">Info</button>
+                    <button class="tab" data-tab="stats">Stats</button>
+                    <button class="tab" data-tab="moves">Moves</button>
+                </nav>
+            </section>
+
+            <!-- RIGHT HALF: search box + scrollable list -->
+            <section class="list-panel">
+                <input id="search" class="search" type="text"
+                       placeholder="Search name or #" autocomplete="off">
+                <ul id="pokemon-list" class="pokemon-list">
+                    <li class="loading">Loading...</li>
+                </ul>
+                <p class="controls-hint">Tip: use ↑ ↓ to browse and ← → to switch tabs</p>
+            </section>
+
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
